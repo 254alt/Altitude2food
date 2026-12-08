@@ -261,7 +261,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
  <div>
   <h1>Fresh Kenyan dishes &amp; drinks, delivered hot.</h1>
   <p>Browse real photos of our kitchen favorites at honest, everyday prices. Drop a pin on Google Maps and pay with M-Pesa, PayPal or cash on delivery.</p>
-  <div class="row"><a class="btn p" href="#menu">Order now</a><a class="btn" id="heroMap" target="_blank" rel="noopener">Open in Google Maps</a></div>
+  <div class="row"><a class="btn p" href="#menu">Order now</a><a class="btn" id="heroMap" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn" id="getApp" href="https://github.com/254alt/alt-food-app/releases/latest/download/app-debug.apk" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Get the Android app</a></div>
+  <p class="app-note" id="getAppNote" style="margin:10px 0 0;font-size:13px;opacity:.75">Free Android app for Android 10 and above. After downloading, tap the file and allow &ldquo;Install unknown apps&rdquo; if asked.</p>
   <div class="hero-tools">
    <div class="theme-seg" role="group" aria-label="Color theme">
     <button type="button" data-th="system" aria-pressed="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="14" height="10" rx="2"/><path d="M8 21h4M10 13v8"/><rect x="16" y="10" width="6" height="11" rx="1.5"/></svg>System</button>
@@ -430,7 +431,14 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
  </div>
 </section>
 </main>
-<footer><div class="wrap">© Altitude Kitchen · Prices in Kenyan shillings (KES) · <a id="fIg" target="_blank" rel="noopener">Instagram</a> · <a id="fTt" target="_blank" rel="noopener">TikTok</a> · <a id="fWa" target="_blank" rel="noopener">WhatsApp</a></div></footer>
+<footer><div class="wrap">© Altitude Kitchen · Prices in Kenyan shillings (KES) · <a id="fIg" target="_blank" rel="noopener">Instagram</a> · <a id="fTt" target="_blank" rel="noopener">TikTok</a> · <a id="fWa" target="_blank" rel="noopener">WhatsApp</a> · <a id="fApp" href="https://github.com/254alt/alt-food-app/releases/latest/download/app-debug.apk" rel="noopener">Android app</a></div></footer>
+<script>
+(function(){
+ var inApp=location.hostname==="appassets.androidplatform.net";
+ var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+ if(inApp||ios){["getApp","getAppNote","fApp"].forEach(function(id){var e=document.getElementById(id);if(e){var sep=e.previousSibling;e.style.display="none";if(id==="fApp"&&sep&&sep.nodeType===3)sep.nodeValue=sep.nodeValue.replace(/ · $/,"");}});}
+})();
+</script>
 
 <script>
 /* ===== EDIT THESE ===== */
